@@ -1,3 +1,4 @@
+
 # ─────「 𝐅ᴏxʏ 」─────
 #    Official Project Source
 # ────────────────────────
@@ -16,8 +17,11 @@ from pyrogram import filters
 import config
 from FoxyMusic import app
 from FoxyMusic.misc import HAPP, SUDOERS, XCB
-from FoxyMusic.utils.database import (get_active_chats, remove_active_chat,
-                                       remove_active_video_chat)
+from FoxyMusic.utils.database import (
+    get_active_chats,
+    remove_active_chat,
+    remove_active_video_chat,
+)
 from FoxyMusic.utils.decorators.language import language
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -33,7 +37,7 @@ async def is_heroku():
 async def log_(client, message, _):
     try:
         await message.reply_document("log.txt")
-    except:
+    except Exception:
         await message.reply_text(_["server_1"])
 
 
@@ -58,7 +62,9 @@ async def update_(client, message, _):
     await asyncio.sleep(5)
 
     verification = ""
-    for check in repo.iter_commits(f"HEAD..origin/{config.UPSTREAM_BRANCH}"):
+    for check in repo.iter_commits(
+        f"HEAD..origin/{config.UPSTREAM_BRANCH}"
+    ):
         verification = str(check.count())
 
     if verification == "":
@@ -70,11 +76,16 @@ async def update_(client, message, _):
     def ordinal(n):
         return "%d%s" % (
             n,
-            "tsnrhtdd"[(n // 10 % 10 != 1) * (n % 10 < 4) * n % 10 :: 4],
+            "tsnrhtdd"[
+                (n // 10 % 10 != 1) * (n % 10 < 4) * n % 10 :: 4
+            ],
         )
 
-    for info in repo.iter_commits(f"HEAD..origin/{config.UPSTREAM_BRANCH}"):
+    for info in repo.iter_commits(
+        f"HEAD..origin/{config.UPSTREAM_BRANCH}"
+    ):
         date = datetime.fromtimestamp(info.committed_date)
+
         updates += (
             f"<b>➣ #{info.count()}: "
             f"<a href={REPO_}/commit/{info}>{info.summary}</a> "
@@ -91,12 +102,14 @@ async def update_(client, message, _):
         f"{updates}"
     )
 
-    await response.edit(final_text, disable_web_page_preview=True)
+    # Compatible edit call: no unsupported preview argument.
+    await response.edit(final_text)
 
     os.system("git stash &> /dev/null && git pull &> /dev/null")
 
     try:
         chats = await get_active_chats()
+
         for x in chats:
             try:
                 await app.send_message(
@@ -105,11 +118,12 @@ async def update_(client, message, _):
                 )
                 await remove_active_chat(x)
                 await remove_active_video_chat(x)
-            except:
+            except Exception:
                 pass
 
         await response.edit(f"{final_text}\n\n{_['server_7']}")
-    except:
+
+    except Exception:
         pass
 
     # -------- RESTART --------
@@ -123,22 +137,27 @@ async def update_(client, message, _):
                 f"{XCB[11]}{XCB[4]}{XCB[12]}"
             )
             return
+
         except Exception as err:
             await app.send_message(
                 config.LOGGER_ID,
                 _["server_10"].format(err),
             )
+
     else:
         os.system("uv pip install -e .")
-        os.system(f"kill -9 {os.getpid()} && python3 -m FoxyMusic")
+        os.system(
+            f"kill -9 {os.getpid()} && python3 -m FoxyMusic"
+        )
 
 
 # ---------------- RESTART ----------------
 @app.on_message(filters.command(["restart"]) & SUDOERS)
 async def restart_(_, message):
-    response = await message.reply_text("ʀєsᴛʌʀᴛɪɴɢ...")
+    response = await message.reply_text("ʀєsᴛᴀʀᴛɪɴɢ...")
 
     chats = await get_active_chats()
+
     for x in chats:
         try:
             await app.send_message(
@@ -149,12 +168,19 @@ async def restart_(_, message):
             )
             await remove_active_chat(x)
             await remove_active_video_chat(x)
-        except:
+
+        except Exception:
             pass
 
     for folder in ("downloads", "raw_files", "cache"):
         if os.path.exists(folder):
             shutil.rmtree(folder, ignore_errors=True)
 
-    await response.edit("» ʀᴇsᴛᴀʀᴛ ᴘʀᴏᴄᴇss sᴛᴀʀᴛᴇᴅ, " "ᴘʟᴇᴀsᴇ ᴡᴀɪᴛ ғᴏʀ ғᴇᴡ sᴇᴄᴏɴᴅs...")
-    os.system(f"kill -9 {os.getpid()} && python3 -m FoxyMusic")
+    await response.edit(
+        "» ʀᴇsᴛᴀʀᴛ ᴘʀᴏᴄᴇss sᴛᴀʀᴛᴇᴅ, "
+        "ᴘʟᴇᴀsᴇ ᴡᴀɪᴛ ғᴏʀ ғᴇᴡ sᴇᴄᴏɴᴅs..."
+    )
+
+    os.system(
+        f"kill -9 {os.getpid()} && python3 -m FoxyMusic"
+    )
