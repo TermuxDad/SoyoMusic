@@ -94,7 +94,7 @@ def _build_start_caption(message: Message, template: str) -> str:
 async def _send_start_photo_with_effect(message: Message, photo: str, caption: str, out):
     """Send the private /start panel through Bot API so the message effect works.
 
-    Kurigram 2.2.25's high-level Message.reply_photo() does not expose
+    Kurigram 2.2.28's high-level Message.reply_photo() does not expose
     message_effect_id, while Telegram's Bot API does. This helper keeps the
     existing Kurigram handler and keyboard flow, but sends only this one
     effect-bearing photo through the official Bot API endpoint.
