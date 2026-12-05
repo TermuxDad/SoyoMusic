@@ -25,7 +25,7 @@ API_URL = os.environ.get(
 
 API_KEY = os.environ.get(
     "SHRUTI_API_KEY",
-    "ShrutiBotsBgbnFQQvmNABus0LkLLM",
+    "ShrutiBotsU9ggqCvHgppAtiPW9hi2",
 ).strip()
 
 DOWNLOAD_DIR = "downloads"
